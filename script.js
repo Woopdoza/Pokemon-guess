@@ -1,4 +1,7 @@
 let currentName = "";
+let score = 0;
+let streak = 0;
+let guessed = false;
 
 async function newPokemon() {
     const id = Math.floor(Math.random() * 1025) + 1
@@ -7,6 +10,7 @@ async function newPokemon() {
 fetch("https://pokeapi.co/api/v2/pokemon/" + id);
     const data = await responce.json();
     currentName = data.name;
+    guessed = false;
 
     document.getElementById("dex-number").textContent = id;
     document.getElementById("poke-img").src = data.sprites.front_default;
@@ -19,14 +23,21 @@ function clean(text){
     return text.toLowerCase().replace(/[^a-z]/g, "");
 }
 function checkGuess(){
+    if(guessed) return;
+    guessed = true;
     const guess = document.getElementById("guess").value;
 
     if(clean(guess) === clean(currentName)){
+        score = score + 1;
+        streak = streak + 1;
         document.getElementById("result").textContent = "Correct!!🎉";
     }
     else{
+        streak = 0;
         document.getElementById("result").textContent = "Nope! It was " + currentName;
     }
+    document.getElementById("score").textContent = score;
+    document.getElementById("streak").textContent = streak;
     document.getElementById("poke-img").classList.remove("hidden");
 }
 document.getElementById("guess-btn").addEventListener("click", checkGuess);
