@@ -4,8 +4,10 @@ let streak = 0;
 let guessed = false;
 
 async function newPokemon() {
-    const id = Math.floor(Math.random() * 1025) + 1
-
+    const range = document.getElementById("gen").value.split("-");
+    const min = Number(range[0]);
+    const max = Number(range[1]);
+    const id = Math.floor(Math.random() * (max - min + 1)) + min;
     const responce = await
 fetch("https://pokeapi.co/api/v2/pokemon/" + id);
     const data = await responce.json();
@@ -49,5 +51,6 @@ document.getElementById("guess").addEventListener("keydown",
         }
     }
 );
+document.getElementById("gen").addEventListener("change", newPokemon);
 
 newPokemon();
