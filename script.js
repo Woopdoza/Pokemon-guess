@@ -31,5 +31,12 @@ function checkGuess(){
 }
 document.getElementById("guess-btn").addEventListener("click", checkGuess);
 document.getElementById("next-btn").addEventListener("click", newPokemon);
+document.getElementById("guess").addEventListener("keydown", 
+    function(event){
+        if(event.key === "Enter"){
+            checkGuess();
+        }
+    }
+);
 
 newPokemon();
