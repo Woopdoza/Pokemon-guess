@@ -14,7 +14,7 @@ fetch("https://pokeapi.co/api/v2/pokemon/" + id);
     const data = await responce.json();
     currentName = data.name;
     currentTypes = data.types.map(function (t) {return t.type.name;}).join(" / ");
-    hintcount = 0;
+    hintCount = 0;
     document.getElementById("hint").textContent = "";
     guessed = false;
 
