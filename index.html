@@ -20,7 +20,7 @@
 
 </div>
     <h1 class="text-2xl font-bold text-center font-mono">Guess the Pokemon!!!</h1>
-    <p class = "mt-2">Can you name it from its pokedex number?? (Good LUCKK :D)</p>
+    <p class = "text-center font-mono text-sm">Can you name it from its pokedex number?? (Good LUCKK :D)</p>
     <div class="flex justify-between font-mono mt-4 text-xl font-bold">
             <p>Score: <span id="score">0</span></p>
             <p>Streak: <span id="streak">0</span></p>
@@ -47,13 +47,13 @@
     </div>
     </div>
 
-
-<div class="mt-8">
     <input id="guess" type="text" placeholder="type your guess..."
-            class="text-black px-4 py-3 rounded-lg"/>
-            <button id="guess-btn" class="bg-yellow-400 text-black font-bold px-6 py-3 rounded-lg ml-2">Guess</button>
-            <button id = "hint-btn" class="bg-white text-red-600 font-bold px-6 py-3 rounded-lg ml-2">Hint</button>
-            <button id="next-btn" class="bg-white text-red-600 font-bold px-6 py-3 rounded-lg mt-6">New Pokemon</button>
+        class="w-full text-black px-3 py-3 rounded-lg mt-4 font-mono"/>
+
+<div class="flex gap-2 mt-3">
+    <button id="guess-btn" class="flex-1 bg-yellow-400 text-black font-bold py-3 rounded-lg">Guess</button>
+    <button id="hint-btn" class="flex-1 bg-white text-red-600 font-bold py-3 rounded-lg">Hint</button>
+    <button id="next-btn" class="flex-1 bg-white text-red-600 font-bold py-3 rounded-lg">Next</button>
           
 </div>
 
