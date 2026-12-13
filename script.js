@@ -2,7 +2,8 @@ let currentName = "";
 let score = 0;
 let streak = 0;
 let guessed = false;
-
+let currentTypes = "";
+let hintCount = 0;
 async function newPokemon() {
     const range = document.getElementById("gen").value.split("-");
     const min = Number(range[0]);
@@ -12,6 +13,9 @@ async function newPokemon() {
 fetch("https://pokeapi.co/api/v2/pokemon/" + id);
     const data = await responce.json();
     currentName = data.name;
+    currentTypes = data.types.map(function (t) {return t.type.name;}).join(" / ");
+    hintcount = 0;
+    document.getElementById("hint").textContent = "";
     guessed = false;
 
     document.getElementById("dex-number").textContent = id;
@@ -42,8 +46,20 @@ function checkGuess(){
     document.getElementById("streak").textContent = streak;
     document.getElementById("poke-img").classList.remove("hidden");
 }
+function showHint(){
+    hintCount = hintCount + 1;
+    let text = ""
+
+    if(hintCount >= 1) text = text + "Type: " + currentTypes;
+    if(hintCount >= 2) text = text + " | Starts with: " + 
+    currentName[0].toLocaleUpperCase();
+    if(hintCount >= 3) text = text + " | Letters: " + currentName.length;
+
+    document.getElementById("hint").textContent = text;
+}
 document.getElementById("guess-btn").addEventListener("click", checkGuess);
 document.getElementById("next-btn").addEventListener("click", newPokemon);
+document.getElementById("hint-btn").addEventListener("click", showHint);
 document.getElementById("guess").addEventListener("keydown", 
     function(event){
         if(event.key === "Enter"){
